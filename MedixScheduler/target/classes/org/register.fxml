@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.controllers.RegisterController"
+           stylesheets="@style.css">
+
+    <!-- Background Gradient -->
+    <Pane styleClass="background"/>
+
+    <!-- Center Card -->
+    <VBox alignment="CENTER" spacing="20" maxWidth="600" styleClass="card">
+        <Label text="MEDIX Scheduler" styleClass="title"/>
+
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="100"/>
+                <ColumnConstraints halignment="LEFT" minWidth="200"/>
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints minHeight="30"/>
+                <RowConstraints minHeight="30"/>
+                <RowConstraints minHeight="30"/>
+            </rowConstraints>
+
+            <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="label"/>
+            <TextField fx:id="nameField" promptText="Enter patient name" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="input"/>
+
+            <Label text="Age:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="label"/>
+            <TextField fx:id="ageField" promptText="Enter age" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="input"/>
+
+            <Label text="Severity:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="label"/>
+            <ComboBox fx:id="severityBox" promptText="Select Severity" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="combo"/>
+        </GridPane>
+
+        <Button text="Add Patient" onAction="#addPatient" styleClass="button-primary"/>
+
+        <Separator prefWidth="400"/>
+
+        <Label text="Live Queues" styleClass="subtitle"/>
+        <TextArea fx:id="queueArea" prefWidth="450" prefHeight="200" editable="false" styleClass="textarea"/>
+    </VBox>
+
+</StackPane>
